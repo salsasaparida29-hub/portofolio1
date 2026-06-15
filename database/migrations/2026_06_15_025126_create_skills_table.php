@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('profils', function (Blueprint $table) {
+        Schema::create('skills', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users','id')->restrictOnDelete();
+            $table->string('nama_skill');
+            $table->enum('tingkat_kemampuan',['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT']);
+            $table->string('kategori');
             $table->timestamps();
         });
     }
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('profils');
+        Schema::dropIfExists('skills');
     }
 };

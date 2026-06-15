@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
+             $table->foreignId('user_id')->constrained('users','id')->restrictOnDelete();
+            $table->string('project_title');
+            $table->string('project_type');
+            $table->date('tanggal_mulai');
+            $table->date('tanggal_akhir');
+            $table->string('deskripsi');
             $table->timestamps();
         });
     }

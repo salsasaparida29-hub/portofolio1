@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
+             $table->foreignId('user_id')->constrained('users','id')->restrictOnDelete();
+            $table->enum('jenis_kontak',['INSTAGRAM', 'EMAIL', 'WHATSAPP']);
+            $table->string('kontak');
             $table->timestamps();
         });
     }
